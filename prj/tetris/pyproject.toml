@@ -1,0 +1,10 @@
+[project]
+name = "tetris"
+version = "0.1.0"
+description = "브라우저에서 즐기는 싱글 페이지 테트리스"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = []

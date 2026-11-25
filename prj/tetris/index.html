@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d16" />
+    <meta name="description" content="차분한 네온 컬러로 즐기는 클래식 테트리스." />
+    <title>BLOCKS — 클래식 테트리스</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#game" aria-label="Blocks 홈"><span class="brand-mark">▦</span> BLOCKS<span class="brand-dot">.</span></a>
+        <div class="topbar-right"><span class="live-indicator" aria-hidden="true"></span><span>CLASSIC MODE</span><span class="topbar-divider"></span><span class="topbar-caption">ONE MORE ROUND</span></div>
+      </header>
+
+      <main id="game" class="game-layout">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE ORIGINAL PUZZLE</p>
+          <h1 id="page-title">한 줄의 여유,<br /><span>한 판의 몰입.</span></h1>
+          <p class="intro-copy">블록을 쌓고, 줄을 비우고,<br class="desktop-break" />기록을 새로 써보세요.</p>
+          <div class="key-hints" aria-label="키보드 조작법">
+            <div class="hint"><kbd>←</kbd><kbd>→</kbd><span>이동</span></div>
+            <div class="hint"><kbd>↑</kbd><span>회전</span></div>
+            <div class="hint"><kbd>↓</kbd><span>빠른 낙하</span></div>
+            <div class="hint"><kbd>SPACE</kbd><span>즉시 낙하</span></div>
+            <div class="hint"><kbd>P</kbd><span>일시정지</span></div>
+          </div>
+        </section>
+
+        <section class="play-area" aria-label="테트리스 게임">
+          <div class="game-column">
+            <div class="board-shell">
+              <div class="board-topline"><span>PLAYFIELD</span><span class="board-indicator"><i></i> <span id="game-status" data-state="ready" aria-live="polite">준비 완료</span></span></div>
+              <div class="board-wrap">
+                <canvas id="board" width="300" height="600" tabindex="0" role="img" aria-label="테트리스 게임 보드. 방향키로 이동하고 스페이스바로 즉시 낙하하세요."></canvas>
+                <div id="game-overlay" class="game-overlay" aria-labelledby="overlay-title">
+                  <div class="overlay-card"><span class="overlay-symbol" aria-hidden="true">▦</span><h2 id="overlay-title">준비되셨나요?</h2><p id="overlay-text">시작 버튼을 누르고 블록을 쌓아보세요.</p><button id="start-button" class="primary-button" type="button">게임 시작 <span aria-hidden="true">↗</span></button></div>
+                </div>
+              </div>
+              <div class="board-foot"><span>10 × 20 GRID</span><span>KEEP IT STACKING <b>↗</b></span></div>
+            </div>
+            <div class="mobile-controls" aria-label="터치 조작">
+              <button type="button" data-action="left" aria-label="왼쪽으로 이동">←</button>
+              <button type="button" data-action="rotate" aria-label="블록 회전">↻</button>
+              <button type="button" data-action="down" aria-label="빠른 낙하">↓</button>
+              <button type="button" data-action="right" aria-label="오른쪽으로 이동">→</button>
+              <button type="button" data-action="drop" aria-label="즉시 낙하">⇊</button>
+            </div>
+          </div>
+
+          <aside class="sidebar" aria-label="게임 정보">
+            <section class="stat-card score-card"><div class="card-label">SCORE <span>✳</span></div><div id="score" class="score-value">0</div><div class="score-caption">최고의 한 판을 만들어보세요</div></section>
+            <div class="stat-pair"><section class="stat-card mini-card"><div class="card-label">LINES</div><div id="lines" class="mini-value">00</div><div class="mini-caption">줄 제거</div></section><section class="stat-card mini-card"><div class="card-label">LEVEL</div><div id="level" class="mini-value">01</div><div class="mini-caption">현재 단계</div></section></div>
+            <section class="stat-card next-card"><div class="card-label">NEXT PIECE <span class="next-dot">●</span></div><canvas id="preview" width="140" height="96" aria-label="다음 블록 미리보기"></canvas><div class="next-caption">다음 블록</div></section>
+            <button id="pause-button" class="secondary-button" type="button" aria-label="게임 일시정지">Ⅱ <span>일시정지</span><kbd>P</kbd></button>
+            <p class="sidebar-note"><span>TIP</span> 블록을 빠르게 떨어뜨리려면<br />아래 방향키를 길게 누르세요.</p>
+          </aside>
+        </section>
+      </main>
+      <footer class="page-footer"><span>JUST YOU & THE GRID.</span><span>TAKE A BREATH. THEN DROP.</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
